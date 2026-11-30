@@ -96,7 +96,7 @@
 | **K120R run 1** | **K120R run 2** |
 | ![K120R run 1](results/movies/K120R_run1.gif) | ![K120R run 2](results/movies/K120R_run2.gif) |
 
-*Blue = DNA-binding domain, green = tetramerization domain, orange = disordered regions. 100 ns per movie, aligned on the DNA-binding domain.*
+*Drawn with PyMOL (scripts/render_movie.py). Blue = DNA-binding domain, green = tetramerization domain, orange = disordered regions, red = K120. 100 ns per movie, aligned on the DNA-binding domain.*
 
 ✏️ Write:
 <!-- What can you see in the movies? In which runs does the green tetramerization domain stick to the blue core?
@@ -231,7 +231,7 @@ python scripts/compare.py results_WT results_K120R --labels WT K120R --out compa
 ├── environment.yml           software versions
 ├── mdp/                      GROMACS settings (em, eq, md)
 ├── topology/system.top       example topology
-├── scripts/                  run_all.sh, run_reps.sh, analyze.py, compare.py, make_movie.py
+├── scripts/                  run_all.sh, run_reps.sh, analyze.py, compare.py, make_movie.py, render_movie.py
 ├── docs/                     explanations, every command explained, PyMOL notes, troubleshooting
 └── results/
     ├── summaries/            text output for every run and comparison
