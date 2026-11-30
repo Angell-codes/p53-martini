@@ -26,7 +26,7 @@ set sphere_scale, 0.5
 color orange, name CA
 color blue, name CA and resi 94-292
 color green, name CA and resi 325-356
-smooth p53_protein, 5
+smooth p53_protein, 5, pbc=0
 set orthoscopic, 1
 zoom all, 20, state=0
 clip slab, 300

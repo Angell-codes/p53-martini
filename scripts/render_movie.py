@@ -9,7 +9,7 @@ Usage:
 Options:
   --step 5      use every 5th saved frame (5 = one picture every 0.5 ns)
   --size 640    picture size in pixels
-  --zoom 45     space (in Angstrom) shown around the DNA-binding domain; bigger = zoomed out
+  --zoom 80     space (in Angstrom) shown around the DNA-binding domain; bigger = zoomed out
   --fps 12      playback speed
 Needs: pymol-open-source (conda install -c conda-forge pymol-open-source) and Pillow.
 """
@@ -25,7 +25,7 @@ p = argparse.ArgumentParser()
 p.add_argument("gro"); p.add_argument("xtc"); p.add_argument("out"); p.add_argument("title")
 p.add_argument("--step", type=int, default=5)
 p.add_argument("--size", type=int, default=640)
-p.add_argument("--zoom", type=float, default=45)
+p.add_argument("--zoom", type=float, default=80)
 p.add_argument("--fps", type=int, default=12)
 p.add_argument("--ps-per-frame", type=float, default=100.0, help="time between saved frames in the xtc")
 a = p.parse_args()
@@ -53,7 +53,10 @@ cmd.color("marine", "name CA and resi 94-292")
 cmd.color("green", "name CA and resi 325-356")
 cmd.color("red", "name CA and resi 120")
 cmd.set("sphere_scale", 1.4, "name CA and resi 120")
-cmd.smooth("p53", 5)
+try:
+    cmd.smooth("p53", 5, pbc=0)                 # pbc=0: don't let smooth "unwrap" a long protein by a whole box length
+except TypeError:
+    pass                                        # older PyMOL without the pbc option: skip smoothing
 cmd.bg_color("black")
 cmd.set("orthoscopic", 1)                      # no perspective: tail pieces near the camera are not blown up into streaks
 cmd.set("ray_opaque_background", 1)
