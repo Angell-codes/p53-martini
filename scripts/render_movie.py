@@ -55,6 +55,7 @@ cmd.color("red", "name CA and resi 120")
 cmd.set("sphere_scale", 1.4, "name CA and resi 120")
 cmd.smooth("p53", 5)
 cmd.bg_color("black")
+cmd.set("orthoscopic", 1)                      # no perspective: tail pieces near the camera are not blown up into streaks
 cmd.set("ray_opaque_background", 1)
 cmd.set("ray_shadows", 0)
 cmd.set("antialias", 1)
