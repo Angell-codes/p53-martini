@@ -30,6 +30,7 @@ p.add_argument("--fps", type=int, default=12)
 p.add_argument("--ps-per-frame", type=float, default=100.0, help="time between saved frames in the xtc")
 a = p.parse_args()
 
+print("render_movie.py version 4 (no smoothing, with gap check)")
 pm = PyMOL(); pm.start(); cmd = pm.cmd
 
 # ---- load: the .gro gives the bead names, the .xtc gives the frames ----
@@ -53,10 +54,7 @@ cmd.color("marine", "name CA and resi 94-292")
 cmd.color("green", "name CA and resi 325-356")
 cmd.color("red", "name CA and resi 120")
 cmd.set("sphere_scale", 1.4, "name CA and resi 120")
-try:
-    cmd.smooth("p53", 5, pbc=0)                 # pbc=0: don't let smooth "unwrap" a long protein by a whole box length
-except TypeError:
-    pass                                        # older PyMOL without the pbc option: skip smoothing
+# No PyMOL "smooth": with a long protein in a periodic box it can shift beads by a whole box length.
 cmd.bg_color("black")
 cmd.set("orthoscopic", 1)                      # no perspective: tail pieces near the camera are not blown up into streaks
 cmd.set("ray_opaque_background", 1)
@@ -71,6 +69,16 @@ cmd.set("label_position", (0, 3, 15))
 for resi, text in [(1, "N-term"), (393, "C-term"), (190, "DNA-binding domain"),
                    (330, "Tetramerization"), (120, "K120")]:
     cmd.label(f"name CA and resi {resi}", f'"{text}"')
+
+# ---- self-check: neighbouring backbone beads must be close in every frame ----
+import numpy as np
+worst = 0.0
+for st in range(1, n_states + 1):
+    xyz = cmd.get_coords("name CA", state=st)
+    worst = max(worst, float(np.linalg.norm(np.diff(xyz, axis=0), axis=1).max()))
+print(f"check: {n_states} frames, {cmd.count_atoms('name CA')} backbone beads, largest gap between neighbours = {worst:.1f} A (should be under 5)")
+if worst > 10:
+    print("WARNING: some neighbouring beads are far apart; the movie will show long lines.")
 
 # ---- camera: centred on the DNA-binding domain, same scale for every run ----
 cmd.orient("name CA and resi 94-292", state=1)
