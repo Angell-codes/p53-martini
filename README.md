@@ -88,7 +88,21 @@
 ✏️ Write:
 <!-- Which parts are rigid and which are floppy? Does that match p53 biology? (DBD RMSF ~0.07 nm; tails 1.5–6 nm) -->
 
-### 2. First comparison: one run each
+### 2. Movies of all four runs
+
+| WT run 1 | WT run 2 |
+|---|---|
+| ![WT run 1](results/movies/WT_run1.gif) | ![WT run 2](results/movies/WT_run2.gif) |
+| **K120R run 1** | **K120R run 2** |
+| ![K120R run 1](results/movies/K120R_run1.gif) | ![K120R run 2](results/movies/K120R_run2.gif) |
+
+*Blue = DNA-binding domain, green = tetramerization domain, orange = disordered regions. 100 ns per movie, aligned on the DNA-binding domain.*
+
+✏️ Write:
+<!-- What can you see in the movies? In which runs does the green tetramerization domain stick to the blue core?
+     Which runs stay compact and which stretch out? -->
+
+### 3. First comparison: one run each
 
 | | WT run 1 | K120R run 1 |
 |---|---|---|
@@ -101,7 +115,7 @@
      (TET helix ~339–353 docked onto DBD residues 165–166 and 288 in WT run 1; far from residue 120.)
      Why didn't you trust it? -->
 
-### 3. Repeats
+### 4. Repeats
 
 | Run | Radius of gyration | TET docked on DBD? | Overall state |
 |---|---|---|---|

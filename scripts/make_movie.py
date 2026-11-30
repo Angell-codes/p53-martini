@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """make_movie.py - turn the p53 trajectory into an animated GIF (no viewer needed).
-Usage: python make_movie.py p53_protein.gro p53_movie.xtc p53_movie.gif
+Usage: python make_movie.py p53_protein.gro p53_movie.xtc p53_movie.gif ["Title"]
 Blue = DNA-binding domain, green = tetramerization domain, orange = floppy regions."""
 import sys
 import numpy as np
@@ -11,6 +11,7 @@ from matplotlib.animation import FuncAnimation, PillowWriter
 import MDAnalysis as mda
 
 gro, xtc, out = sys.argv[1], sys.argv[2], sys.argv[3]
+title = sys.argv[4] if len(sys.argv) > 4 else "p53 (Martini 3)"
 u = mda.Universe(gro, xtc)
 bb = u.select_atoms("name BB")
 r = bb.resids
@@ -37,8 +38,8 @@ def draw(i):
     ax.set(xlim=(-lim, lim), ylim=(-lim, lim), zlim=(-lim, lim))
     ax.set_axis_off()
     ax.view_init(elev=20, azim=30 + i * 0.5)       # slow rotation
-    ax.set_title(f"p53 (Martini 3)   t = {times[i]:.1f} ns", fontsize=10)
+    ax.set_title(f"{title}   t = {times[i]:.1f} ns", fontsize=10)
 
 anim = FuncAnimation(fig, draw, frames=len(pos))
-anim.save(out, writer=PillowWriter(fps=15), dpi=90)
+anim.save(out, writer=PillowWriter(fps=15), dpi=80)
 print(f"Saved {out} ({len(pos)} frames)")
