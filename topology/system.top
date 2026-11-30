@@ -1,0 +1,19 @@
+; system.top - the "ingredient list" for the simulation box.
+; The order of the #include lines matters: bead types first, then molecules.
+; The W / NA / CL numbers are from MY run - copy yours from insane.top.
+
+#include "martini_v3.0.0.itp"
+#include "virtual_sites_atomtypes.itp"
+#include "virtual_sites_nonbond_params.itp"
+#include "martini_v3.0.0_ions_v1.itp"
+#include "martini_v3.0.0_solvents_v1.itp"
+#include "p53_0.itp"
+
+[ system ]
+p53 in water
+
+[ molecules ]
+p53_0      1
+W          33745
+NA           373
+CL           369

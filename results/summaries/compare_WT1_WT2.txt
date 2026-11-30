@@ -1,0 +1,17 @@
+Comparison: WT1 vs WT2  (averages use t >= 10 ns; one run each)
+Radius of gyration: WT1 2.74 +/- 0.02 nm | WT2 3.78 +/- 0.21 nm  (+/- = block standard error)
+Per region:            RMSF (nm)              touching DBD (fraction)
+  TAD     WT1 1.957  WT2 4.043   |   WT1 0.06  WT2 0.00
+  PRR     WT1 1.631  WT2 1.766   |   WT1 0.16  WT2 0.22
+  DBD     WT1 0.071  WT2 0.070   |   WT1 1.00  WT2 1.00
+  Linker  WT1 1.565  WT2 2.219   |   WT1 0.18  WT2 0.18
+  TET     WT1 0.296  WT2 3.535   |   WT1 0.54  WT2 0.00
+  CTD     WT1 2.207  WT2 3.428   |   WT1 0.05  WT2 0.08
+  Residue 120: RMSF WT1 0.073  WT2 0.074
+  Contacts made by residues 110-130 (sum over partners): WT1 291.4  WT2 293.9
+  Largest contact changes (residue pair: change in fraction of frames):
+    165-343: -1.00
+    165-342: -1.00
+    166-343: -1.00
+    166-339: -0.99
+    288-353: -0.99

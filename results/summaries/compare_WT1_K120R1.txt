@@ -1,0 +1,17 @@
+Comparison: WT vs K120R  (averages use t >= 10 ns; one run each)
+Radius of gyration: WT 2.74 +/- 0.02 nm | K120R 4.27 +/- 0.21 nm  (+/- = block standard error)
+Per region:            RMSF (nm)              touching DBD (fraction)
+  TAD     WT 1.957  K120R 5.798   |   WT 0.06  K120R 0.00
+  PRR     WT 1.631  K120R 2.048   |   WT 0.16  K120R 0.18
+  DBD     WT 0.071  K120R 0.071   |   WT 1.00  K120R 1.00
+  Linker  WT 1.565  K120R 2.102   |   WT 0.18  K120R 0.15
+  TET     WT 0.296  K120R 3.448   |   WT 0.54  K120R 0.06
+  CTD     WT 2.207  K120R 5.358   |   WT 0.05  K120R 0.02
+  Residue 120: RMSF WT 0.073  K120R 0.076
+  Contacts made by residues 110-130 (sum over partners): WT 291.4  K120R 291.0
+  Largest contact changes (residue pair: change in fraction of frames):
+    165-342: -1.00
+    166-342: -0.99
+    165-346: -0.98
+    288-353: -0.97
+    288-352: -0.97

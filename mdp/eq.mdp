@@ -1,0 +1,33 @@
+; eq.mdp - Equilibration: protein held in place, water/ions settle around it
+define          = -DPOSRES
+integrator      = md
+dt              = 0.01          ; 10 fs, gentle start
+nsteps          = 100000        ; 1 ns
+nstxout-compressed = 5000
+nstenergy       = 1000
+nstlog          = 1000
+
+cutoff-scheme   = Verlet
+nstlist         = 20
+coulombtype     = reaction-field
+rcoulomb        = 1.1
+epsilon_r       = 15
+epsilon_rf      = 0
+vdw_type        = cutoff
+vdw-modifier    = Potential-shift-verlet
+rvdw            = 1.1
+
+tcoupl          = v-rescale
+tc-grps         = System
+tau_t           = 1.0
+ref_t           = 310           ; body temperature (K)
+
+pcoupl          = c-rescale
+pcoupltype      = isotropic
+tau_p           = 4.0
+compressibility = 3e-4
+ref_p           = 1.0
+refcoord-scaling = all
+
+gen_vel         = yes
+gen_temp        = 310

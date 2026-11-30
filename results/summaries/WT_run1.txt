@@ -1,0 +1,13 @@
+System: WT (run 1)
+Frames: 1001 (0.0-100.0 ns); averages use t >= 10.0 ns
+DBD RMSD: mean 0.147 nm, max 0.182 nm
+Radius of gyration: mean 2.74 nm (sd 0.16), min 2.39, max 3.52
+Mean RMSF per region (nm) / fraction of frames touching DBD:
+  TAD       1- 61: RMSF 1.957 | DBD contact 0.06
+  PRR      64- 92: RMSF 1.631 | DBD contact 0.16
+  DBD      94-292: RMSF 0.071
+  Linker  293-324: RMSF 1.565 | DBD contact 0.18
+  TET     325-356: RMSF 0.296 | DBD contact 0.54
+  CTD     357-393: RMSF 2.207 | DBD contact 0.05
+  K120 (L1 loop): RMSF 0.073 nm
+Checks: T 309.986 K, P 0.976 bar, shortest periodic distance 3.9716 nm (45.8 ns), water bias entries 162

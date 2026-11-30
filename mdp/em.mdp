@@ -1,0 +1,14 @@
+; em.mdp - Energy minimisation (removes bad overlaps between beads)
+integrator      = steep
+nsteps          = 5000
+emtol           = 100
+
+cutoff-scheme   = Verlet
+nstlist         = 20
+coulombtype     = reaction-field
+rcoulomb        = 1.1
+epsilon_r       = 15
+epsilon_rf      = 0
+vdw_type        = cutoff
+vdw-modifier    = Potential-shift-verlet
+rvdw            = 1.1

@@ -1,0 +1,32 @@
+# Large simulation outputs (too big for GitHub)
+*.xtc
+!results/*.xtc
+*.trr
+*.tpr
+*.cpt
+*.edr
+*.log
+mdout.mdp
+\#*#
+
+# Downloaded inputs (get them yourself, see README)
+/martini_v3*.itp
+/martini_v300/
+/martini_v300.zip
+/AF-*.pdb
+/p53_af.pdb
+/__MACOSX/
+
+# Generated intermediate files
+/insane.top
+/topol.top
+/system.gro
+/em.gro
+/eq.gro
+/virtual_sites_*.itp
+/p53_0.itp
+/p53_cg.pdb
+
+# GROMACS backups and PyMOL sessions
+\#*
+*.pse

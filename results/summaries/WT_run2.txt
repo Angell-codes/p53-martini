@@ -1,0 +1,13 @@
+System: p53_rep2 (WT run 2)
+Frames: 1001 (0.0-100.0 ns); averages use t >= 10.0 ns
+DBD RMSD: mean 0.131 nm, max 0.170 nm
+Radius of gyration: mean 3.78 nm (sd 0.47), min 2.94, max 4.98
+Mean RMSF per region (nm) / fraction of frames touching DBD:
+  TAD       1- 61: RMSF 4.043 | DBD contact 0.00
+  PRR      64- 92: RMSF 1.766 | DBD contact 0.22
+  DBD      94-292: RMSF 0.070
+  Linker  293-324: RMSF 2.219 | DBD contact 0.18
+  TET     325-356: RMSF 3.535 | DBD contact 0.00
+  CTD     357-393: RMSF 3.428 | DBD contact 0.08
+  K120 (L1 loop): RMSF 0.074 nm
+Checks: shortest periodic distance 2.97537 nm (62.2 ns)

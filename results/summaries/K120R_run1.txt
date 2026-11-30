@@ -1,0 +1,13 @@
+System: K120R (run 1)
+Frames: 1001 (0.0-100.0 ns); averages use t >= 10.0 ns
+DBD RMSD: mean 0.130 nm, max 0.162 nm
+Radius of gyration: mean 4.27 nm (sd 0.47), min 3.07, max 5.33
+Mean RMSF per region (nm) / fraction of frames touching DBD:
+  TAD       1- 61: RMSF 5.798 | DBD contact 0.00
+  PRR      64- 92: RMSF 2.048 | DBD contact 0.18
+  DBD      94-292: RMSF 0.071
+  Linker  293-324: RMSF 2.102 | DBD contact 0.15
+  TET     325-356: RMSF 3.448 | DBD contact 0.06
+  CTD     357-393: RMSF 5.358 | DBD contact 0.02
+  K120 (L1 loop): RMSF 0.076 nm
+Checks: T 309.988 K, P 1.003 bar, shortest periodic distance 1.7953 nm (8.6 ns), water bias entries 162, residue 120 = ARG
