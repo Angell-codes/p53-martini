@@ -39,6 +39,8 @@ n_states = cmd.count_states("p53")
 
 # ---- style (same as in PyMOL by hand) ----
 cmd.hide("everything")
+cmd.remove("name CA")                           # delete the water-bias virtual sites (also called CA);
+                                                # they are not bonded, so -pbc mol can leave them a box away
 cmd.alter("all", "vdw=2.4")
 cmd.alter("name BB", 'name="CA"')                # PyMOL draws tubes through atoms called CA
 cmd.set("ribbon_trace_atoms", 1)

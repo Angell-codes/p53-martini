@@ -59,3 +59,6 @@ PyMOL takes over the terminal it was started from. Open a second Ubuntu tab (the
 
 ### 15. A big difference between two single runs
 My first WT vs K120R comparison looked like a large mutation effect. Repeat runs (with new random starting velocities) and a WT vs WT comparison showed it was chance. **Always run repeats before trusting a difference.**
+
+### 16. Long straight lines across the movie (PyMOL)
+The water-bias virtual sites are named `CA`, the same as the renamed backbone beads, and they are not bonded, so `trjconv -pbc mol` can leave them one box away. PyMOL's tube then jumps to them. Fix: `remove name CA` before `alter name BB, name="CA"`. The analysis is not affected, because `analyze.py` only uses the `BB` beads.

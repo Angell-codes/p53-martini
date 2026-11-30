@@ -15,6 +15,7 @@ Type in the `PyMOL>` box (click it first, or PyMOL treats key presses as builder
 ```
 load_traj p53_movie.xtc, p53_protein
 hide everything
+remove name CA
 alter all, vdw=2.4
 alter name BB, name="CA"
 set ribbon_trace_atoms, 1
@@ -30,6 +31,7 @@ zoom all, 20, state=0
 clip slab, 300
 ```
 - Orange = disordered regions, blue = DNA-binding domain, green = tetramerization domain.
+- `remove name CA` deletes the invisible water-bias virtual sites, which are also called `CA`. They are not bonded to anything, so `trjconv -pbc mol` can leave them in the next periodic box, and the tube then shoots across the screen. Do this **before** the rename.
 - `alter name BB, name="CA"` renames the Martini backbone beads so PyMOL can draw a tube through them.
 
 ### 3. Labels
