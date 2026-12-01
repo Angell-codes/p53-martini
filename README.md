@@ -10,7 +10,7 @@
 ---
 
 ## About this project
-I previously carried out a project on p53 using genomic data from next-generation sequencing (ChIP-seq and RNA-seq) [link](https://github.com/Angell-codes/TP53-ChIPseq-RNAseq-analysis-)). In that project, the K120R mutant switched on the gene CDKN1A (p21) more weakly than normal p53. Here I wanted to look at the protein itself, to understand whether this mutation changes p53's structure physically, or whether its effect is more likely to come from something else, such as losing the acetylation site at lysine 120.
+I previously carried out a project on p53 using genomic data from next-generation sequencing (ChIP-seq and RNA-seq) [link](https://github.com/Angell-codes/TP53-ChIPseq-RNAseq-analysis-). In that project, the K120R mutant switched on the gene CDKN1A (p21) more weakly than normal p53. Here I wanted to look at the protein itself, to understand whether this mutation changes p53's structure physically, or whether its effect is more likely to come from something else, such as losing the acetylation site at lysine 120.
 
 From my Biomolecules and Drug Design class, I learned about Martini, a coarse-grained model that groups about four atoms into one bead, and about simulating a protein inside a box of water. Salt ions (Na⁺ and Cl⁻) are added to mimic the salt concentration inside the body and to neutralise the protein's charge, and the box is repeated infinitely in all directions so that there are no walls or edges. Using Martini 3 and the GROMACS simulation software, I simulated full-length human p53 on my own laptop.
 
