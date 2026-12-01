@@ -36,7 +36,7 @@ Simulating every atom of p53 and all the water around it would be far too slow o
 
 ### Why K120R?
 K120R is a mutation in which the amino acid at position 120 is changed from lysine (K) to arginine (R). Lysine 120 sits on a loop of the DNA-binding domain that touches DNA. In normal p53, an enzyme can add a small chemical tag, an acetyl group, to lysine 120 after DNA damage. This acetylation helps decide which genes p53 switches on. Arginine has the same positive charge as lysine, but it cannot be acetylated. So the K120R mutation lets us ask: what happens when p53 cannot receive this tag?
----
+
 
 In my previous project, I found that K120R weakened the response of CDKN1A (p21), a gene that p53 switches on to stop cell division: in cells with K120R, CDKN1A was expressed more weakly than with normal p53. This led to my question: is the weaker response caused by a physical change in the protein, because arginine has a different shape, or by losing the acetylation signal?
 ---
@@ -74,7 +74,7 @@ The protein was then placed in a cube about 16 nm wide, filled with water and 15
 When the box is built, some beads end up squashed too close together. A step called energy minimisation pushes these beads apart. Next, in a step called equilibration, the system was warmed to body temperature (310 K) and brought to normal pressure (1 bar) over 1 ns, while the protein's backbone was held in place so the water could settle around it. Then the protein was released and simulated for 100 ns, in steps of 20 femtoseconds.
 
 Most importantly, I ran each system twice, starting from the same structure but with different random starting speeds. A floppy protein can end up in different states purely by chance, so repeats are needed to tell whether a difference is real.
----
+
 
 ### Quality checks
 
@@ -86,7 +86,7 @@ Most importantly, I ran each system twice, starting from the same structure but 
 | DBD RMSD (mean) | 0.15 nm | 0.13 nm | 0.13 nm | 0.13 nm | small = stable |
 
 To make sure the simulations were trustworthy, I checked several things in every run. The average temperature was 309.99 K and the average pressure was about 1 bar, matching the body-like conditions I set (310 K and 1 bar). Because the box repeats in all directions, the protein must never come close enough to "feel" its own copy in the neighbouring box: the distance had to stay above 1.1 nm, the range at which beads interact. The closest any run came was 1.80 nm (K120R run 1, the most stretched-out run), so this never happened. Finally, the RMSD of the DNA-binding domain was small (about 0.13–0.15 nm), showing that the folded core stayed stable and didn't fall apart.
----
+
 
 ## Results
 
