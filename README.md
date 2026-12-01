@@ -1,7 +1,5 @@
 # Does the K120R mutation change how p53 moves? Coarse-grained simulations of full-length p53 (Martini 3)
 
-<!-- ✏️ This README is a skeleton. The sections marked "✏️ Write:" are for me to write in my own words.
-     Hints are in the comments like this one (they don't show on GitHub). Delete them when done. -->
 
 > **Disclaimer:** I did this project with step-by-step guidance from **Claude**, an AI assistant made by Anthropic. Claude helped me choose the method, wrote the commands, settings files and analysis scripts, explained each step, and helped me fix errors and interpret the results. I ran everything myself on my laptop and wrote this README myself. This is a learning project, not peer-reviewed research.
 
@@ -12,7 +10,7 @@
 ---
 
 ## About this project
-I previously carried out a project on p53 using genomic data from next-generation sequencing (ChIP-seq and RNA-seq) (link). In that project, the K120R mutant switched on the gene CDKN1A (p21) more weakly than normal p53. Here I wanted to look at the protein itself, to understand whether this mutation changes p53's structure physically, or whether its effect is more likely to come from something else, such as losing the acetylation site at lysine 120.
+I previously carried out a project on p53 using genomic data from next-generation sequencing (ChIP-seq and RNA-seq) [link](https://github.com/Angell-codes/TP53-ChIPseq-RNAseq-analysis-)). In that project, the K120R mutant switched on the gene CDKN1A (p21) more weakly than normal p53. Here I wanted to look at the protein itself, to understand whether this mutation changes p53's structure physically, or whether its effect is more likely to come from something else, such as losing the acetylation site at lysine 120.
 
 From my Biomolecules and Drug Design class, I learned about Martini, a coarse-grained model that groups about four atoms into one bead, and about simulating a protein inside a box of water. Salt ions (Na⁺ and Cl⁻) are added to mimic the salt concentration inside the body and to neutralise the protein's charge, and the box is repeated infinitely in all directions so that there are no walls or edges. Using Martini 3 and the GROMACS simulation software, I simulated full-length human p53 on my own laptop.
 
@@ -39,7 +37,7 @@ K120R is a mutation in which the amino acid at position 120 is changed from lysi
 
 
 In my previous project, I found that K120R weakened the response of CDKN1A (p21), a gene that p53 switches on to stop cell division: in cells with K120R, CDKN1A was expressed more weakly than with normal p53. This led to my question: is the weaker response caused by a physical change in the protein, because arginine has a different shape, or by losing the acetylation signal?
----
+
 
 | Region | Residues | How it was treated |
 |---|---|---|
@@ -94,7 +92,7 @@ To make sure the simulations were trustworthy, I checked several things in every
 ![Flexibility per residue](results/figures/rmsf_WT1.png)
 To measure flexibility, I used RMSF, which measures how much each amino acid moves around its average position during the simulation. A small value means that part is rigid; a large value means it is floppy.
 
-The plot shows the following. As expected, the DNA-binding domain barely moves, with an RMSF of about 0.07 nm, which is less than the size of one bead. In contrast, the floppy regions move much more: about 1.5–2 nm in WT run 1, and even more in the stretched-out runs (WT run 2 and K120R run 1). The two ends of the chain, the TAD and the CTD, move the most, because they are only attached on one side, like the free end of a rope. This matches what is known about p53: these are the regions known to be disordered, and they are also the regions where AlphaFold has low confidence
+The plot shows the following. As expected, the DNA-binding domain barely moves, with an RMSF of about 0.07 nm, which is less than the size of one bead. In contrast, the floppy regions move much more: about 1.5–2 nm in WT run 1, and even more in the stretched-out runs (WT run 2 and K120R run 1). The two ends of the chain, the TAD and the CTD, move the most, because they are only attached on one side, like the free end of a rope. This matches what is known about p53: these are the regions known to be disordered, and they are also the regions where AlphaFold has low confidence.
 
 ### 2. Movies of all four runs
 
